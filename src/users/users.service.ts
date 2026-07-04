@@ -27,11 +27,17 @@ export class UsersService {
   }
 
   async findAll(): Promise<User[]> {
-    return await this.userRepository.find();
+    return await this.userRepository.find({
+      relations: { profile: true }
+    });
   }
 
   async findOne(id: number): Promise<User> {
-    const user = await this.userRepository.findOne({ where: { id } })
+    const user = await this.userRepository.findOne(
+      {
+        relations: { profile: true },
+        where: { id }
+      })
     if (!user) {
       throw new BadRequestException("User not found")
     }
@@ -51,13 +57,16 @@ export class UsersService {
     }
   }
 
-  async remove(id: number): Promise<User> {
+  async remove(id: number): Promise<void> {
     try {
-      const user = await this.userRepository.findOne({ where: { id } })
+      const user = await this.userRepository.findOne({
+        where: { id },
+        relations: { profile: true }
+      })
       if (!user) {
         throw new BadRequestException("User not found")
       }
-      return await this.userRepository.remove(user);
+      await this.userRepository.remove(user)
     } catch (error) {
       console.log(error);
       return error;

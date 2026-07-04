@@ -1,6 +1,6 @@
 import { validateOrReject } from "class-validator";
 import { User } from "src/users/entities/user.entity";
-import { BeforeInsert, BeforeUpdate, Column, Entity, OneToOne, PrimaryGeneratedColumn } from "typeorm";
+import { BeforeInsert, BeforeUpdate, Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity("profiles")
 export class Profile {

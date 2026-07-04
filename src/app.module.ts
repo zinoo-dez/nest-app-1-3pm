@@ -5,6 +5,7 @@ import { CatsModule } from './cats/cats.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UsersModule } from './users/users.module';
 import { ProfileModule } from './profile/profile.module';
+import { PostsModule } from './posts/posts.module';
 
 @Module({
   imports: [CatsModule,
@@ -22,6 +23,7 @@ import { ProfileModule } from './profile/profile.module';
     }),
     UsersModule,
     ProfileModule,
+    PostsModule,
 
   ],
   controllers: [AppController],

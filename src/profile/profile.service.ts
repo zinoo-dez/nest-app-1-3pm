@@ -23,11 +23,19 @@ export class ProfileService {
   }
 
   async findAll(): Promise<Profile[]> {
-    return await this.profileRepository.find();
+    return await this.profileRepository.find(
+      {
+        relations: { user: true }
+      }
+    );
   }
 
   async findOne(id: number): Promise<Profile> {
-    const profile = await this.profileRepository.findOne({ where: { id } })
+    const profile = await this.profileRepository.findOne(
+      {
+        relations: { user: true },
+        where: { id }
+      })
     if (!profile) {
       throw new BadRequestException("Profile not found")
     }

@@ -1,6 +1,6 @@
 import { IsEmail, IsNotEmpty, IsString, validateOrReject } from "class-validator";
 import { Profile } from "src/profile/entities/profile.entity";
-import { BeforeInsert, BeforeUpdate, Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn } from "typeorm";
+import { BeforeInsert, BeforeUpdate, Column, Entity, OneToOne, PrimaryGeneratedColumn } from "typeorm";
 import * as bcrypt from 'bcrypt';
 
 @Entity("users")
@@ -26,8 +26,7 @@ export class User {
     @Column({ nullable: true })
     phone: string;
 
-    @OneToOne(() => Profile, (profile) => profile.user, { cascade: true, nullable: true })
-    @JoinColumn({ name: 'profile_id' }) //Forigen key to profile table
+    @OneToOne(() => Profile, (profile) => profile.user, { cascade: true })
     profile: Profile
 
 
